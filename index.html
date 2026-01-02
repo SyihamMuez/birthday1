@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 🎉</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* PHONE FRAME */
+.phone {
+    width: 360px;
+    height: 720px;
+    background: #111;
+    border-radius: 40px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    overflow: hidden;
+    position: relative;
+}
+
+/* SCREEN */
+.screen {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* COMMON PAGE STYLE */
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    transition: transform 0.6s ease;
+}
+
+/* HOME */
+#home {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    z-index: 5;
+}
+
+#home h1 {
+    font-size: 2.2em;
+}
+
+#home p {
+    margin-top: 15px;
+    opacity: 0.9;
+}
+
+/* PHOTOS */
+#photos {
+    background: #222;
+    transform: translateY(-100%);
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+/* VIDEO */
+#video {
+    background: #000;
+    transform: translateY(100%);
+}
+
+video {
+    width: 100%;
+    border-radius: 20px;
+}
+
+/* WISH */
+#wish {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    transform: translateX(-100%);
+}
+
+#wish h2 {
+    font-size: 2em;
+}
+
+#wish p {
+    margin-top: 15px;
+    font-size: 1.1em;
+}
+
+/* GIFT */
+#gift {
+    background: linear-gradient(135deg, #11998e, #38ef7d);
+    transform: translateX(100%);
+}
+
+#gift img {
+    width: 180px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* ACTIVE STATES */
+.show-up #photos { transform: translateY(0); }
+.show-down #video { transform: translateY(0); }
+.show-left #wish { transform: translateX(0); }
+.show-right #gift { transform: translateX(0); }
+.hide-home #home { opacity: 0; transform: scale(0.9); }
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+    <div class="screen">
+
+        <!-- HOME -->
+        <div class="page" id="home">
+            <div>
+                <h1>🎉 Happy Birthday 🎂</h1>
+                <p>
+                    Swipe ⬆️ Photos<br>
+                    Swipe ⬇️ Video<br>
+                    Swipe ⬅️ Wish<br>
+                    Swipe ➡️ Present
+                </p>
+            </div>
+        </div>
+
+        <!-- PHOTOS -->
+        <div class="page" id="photos">
+            <div class="gallery">
+                <img src="photo1.jpg">
+                <img src="photo2.jpg">
+            </div>
+        </div>
+
+        <!-- VIDEO -->
+        <div class="page" id="video">
+            <video controls>
+                <source src="video.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <!-- WISH -->
+        <div class="page" id="wish">
+            <div>
+                <h2>💖 My Wish</h2>
+                <p>
+                    May your days be bright,<br>
+                    your dreams come true,<br>
+                    and your smile never fade ✨
+                </p>
+            </div>
+        </div>
+
+        <!-- GIFT -->
+        <div class="page" id="gift">
+            <div>
+                <h2>🎁 Your Gift</h2>
+                <img src="gift.png">
+                <p>Open it soon 😄</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+let startX = 0, startY = 0;
+
+document.querySelector('.screen').addEventListener("touchstart", e => {
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+});
+
+document.querySelector('.screen').addEventListener("touchend", e => {
+    let dx = e.changedTouches[0].clientX - startX;
+    let dy = e.changedTouches[0].clientY - startY;
+    handleSwipe(dx, dy);
+});
+
+function handleSwipe(dx, dy) {
+    document.body.className = "";
+    if (Math.abs(dx) > Math.abs(dy)) {
+        if (dx > 60) document.body.classList.add("show-right","hide-home");
+        if (dx < -60) document.body.classList.add("show-left","hide-home");
+    } else {
+        if (dy > 60) document.body.classList.add("show-down","hide-home");
+        if (dy < -60) document.body.classList.add("show-up","hide-home");
+    }
+}
+</script>
+
+</body>
+</html>
